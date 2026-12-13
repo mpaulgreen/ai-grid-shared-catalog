@@ -1,0 +1,44 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 839393f7f2ab6cd1bb91f09e4beea2f395e50ca6c80ebde84c4ff00212520719
+    ai-grid/create-request-token-sha256: 0b2208ee094e0798e51e96bed0e88983ec108be9246cb9d98af02ce642a852fc
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/display-name: grid-tenant-3-chat
+  name: grid-tenant-3-chat-oz7gxu
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: e2e-ccp-cpu
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  organization:
+    id: 10f1bcc9-d1f4-4e06-b89b-ee81a5821c6f
+  owner:
+    groups:
+    - name: 10f1bcc9-d1f4-4e06-b89b-ee81a5821c6f/ai-grid-users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: grid-tenant-3-chat
+  labels:
+    ai-grid/subscription: grid-tenant-3-chat-oz7gxu
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: grid-tenant-3-chat-oz7gxu-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: e2e-ccp-cpu
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 10f1bcc9-d1f4-4e06-b89b-ee81a5821c6f/ai-grid-users
+    users: []
