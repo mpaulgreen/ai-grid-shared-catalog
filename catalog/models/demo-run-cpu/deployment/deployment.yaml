@@ -2,7 +2,7 @@ apiVersion: serving.kserve.io/v1alpha2
 kind: LLMInferenceService
 metadata:
   annotations:
-    ai-grid/clusters: wf-addrew-2,wv-addrew-3
+    ai-grid/clusters: inference-1,inference-2
     ai-grid/version: "1"
     openshift.io/display-name: demo-run-cpu
   labels:
@@ -29,12 +29,15 @@ spec:
         value: "4"
       - name: VLLM_CPU_KVCACHE_SPACE
         value: "4"
-      image: registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:0ec0f5ff9a5ff263f58db0cfb19e3d7eef24b94c2d8629fe5145f5a8747e28c9
+      image: docker.io/vllm/vllm-openai-cpu@sha256:ad2d073b2ff1b755e0d0b9e33a581bfcbadde22c13a073af1dfff1d553119d38
       name: main
       resources:
-        requests:
+        limits:
           cpu: "4"
           memory: 8Gi
+        requests:
+          cpu: "1"
+          memory: 4Gi
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
