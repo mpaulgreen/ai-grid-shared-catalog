@@ -33,9 +33,12 @@ spec:
       image: docker.io/vllm/vllm-openai-cpu@sha256:ad2d073b2ff1b755e0d0b9e33a581bfcbadde22c13a073af1dfff1d553119d38
       name: main
       resources:
-        requests:
+        limits:
           cpu: "4"
           memory: 8Gi
+        requests:
+          cpu: "1"
+          memory: 4Gi
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
