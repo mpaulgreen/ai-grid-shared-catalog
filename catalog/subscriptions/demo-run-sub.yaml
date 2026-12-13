@@ -15,10 +15,10 @@ spec:
     - limit: 10000
       window: 1m
   organization:
-    id: c3091d48-02f9-4be6-8299-af682812de1b
+    id: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa
   owner:
     groups:
-    - name: c3091d48-02f9-4be6-8299-af682812de1b/ai-grid-users
+    - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/ai-grid-users
     users: []
   priority: 0
 ---
@@ -38,5 +38,5 @@ spec:
     namespace: models-as-a-service
   subjects:
     groups:
-    - name: c3091d48-02f9-4be6-8299-af682812de1b/ai-grid-users
+    - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/ai-grid-users
     users: []
